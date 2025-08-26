@@ -20,7 +20,7 @@ function Search() {
                     placeholder="Search"
                     className="flex-1 px-4 py-2 text-gray-700 outline-none"
                 />
-                <button className="bg-[#58c537] p-3 flex items-center justify-center">
+                <button className="bg-[#0B3D2E] p-3 flex items-center justify-center">
                     <IoSearch className="text-white w-5 h-5" />
                 </button>
             </div>
