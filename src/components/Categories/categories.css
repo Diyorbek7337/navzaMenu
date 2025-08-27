@@ -20,6 +20,7 @@ a {
     display: flex;
     align-items: center;
     gap: 5px;
+    cursor: pointer;
 }
 .categoryBtnItemActive {
     background-color: #0b3d2ed7 !important;
