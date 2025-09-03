@@ -1,0 +1,13 @@
+.SearchBox {
+    padding: 20px;
+    font-family: "Open Sans";
+    margin-bottom: 20px !important;
+}
+.searchContent {
+    position: relative;
+}
+
+.topBottom {
+    margin-top: 20px !important;
+    margin-bottom: 30px !important;
+}

@@ -1,0 +1,13 @@
+.cardBox {
+    background-color: #0B3D2E;
+    color: white !important;
+}
+.glassBox {
+    border: 1px solid rgba(86, 231, 73, 0.151);
+    border-radius: 1.5rem; 
+    background: rgba(0, 0, 0, 0.137); 
+}
+.cardImgBox {
+    /* box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); */
+    transition: transform 0.3s ease;
+}
