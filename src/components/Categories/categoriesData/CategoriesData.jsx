@@ -18,6 +18,14 @@ import Longer from "../../../assets/image/hot-dog_2448087.png"
 import Fri from "../../../assets/image/fries_1037775.png"
 import Gamburger from "../../../assets/image/burger.png"
 
+import { useEffect, useState } from "react";
+
+
+
+
+
+
+
 export const categories = [
   { id: "fastFood", name: "Fast Food", icon: <IoFastFoodOutline />, background: "/src/assets/image/fastfood.jpg" },
   { id: "pizza", name: "Pizza", icon: <FaPizzaSlice />, background: "/src/assets/image/pizza.jpg" },
@@ -58,16 +66,30 @@ export const subCategories = {
   ]
 };
 
-export const products = {
-  burgers: [
-    { id: "burgers", picture: Gamburger, name: "Gamburger", price: 32000, deliveryTime: "20-30 min", rating: 4.5, description: "Delicious beef burger with fresh lettuce, tomato, and cheese." },
-    { id: "lavash", picture: Gamburger, name: "Chizburger", price: 35000, deliveryTime: "20-30 min", rating: 4.7, description: "Juicy chicken burger with crispy bacon, cheddar cheese, and special sauce." },
-    { id: "pitta", picture: Gamburger, name: "Big Gamburger", price: 43000, deliveryTime: "25-35 min", rating: 4.8, description: "Double beef patties with extra cheese, pickles, and our signature sauce." },
-    { id: "haggi", picture: Gamburger, name: "Big Chizburger", price: 48000, deliveryTime: "25-35 min", rating: 4.9, description: "Grilled chicken breast with Swiss cheese, avocado, and garlic aioli." },
-  ],
-  lavash: [
-    { id: "lavash", picture: Lavash, name: "Lavash mini", price: 30000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
-    { id: "lavashchiz", picture: Lavash, name: "Lavash mini pishloqli", price: 33000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
-    { id: "lavashnorm", picture: Lavash, name: "Lavash Obichniy", price: 34000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
-  ],
-};
+// const products = {
+//   burgers: [
+//     { id: "burgers", picture: Gamburger, name: "Gamburger", price: 32000, deliveryTime: "20-30 min", rating: 4.5, description: "Delicious beef burger with fresh lettuce, tomato, and cheese." },
+//     { id: "lavash", picture: Gamburger, name: "Chizburger", price: 35000, deliveryTime: "20-30 min", rating: 4.7, description: "Juicy chicken burger with crispy bacon, cheddar cheese, and special sauce." },
+//     { id: "pitta", picture: Gamburger, name: "Big Gamburger", price: 43000, deliveryTime: "25-35 min", rating: 4.8, description: "Double beef patties with extra cheese, pickles, and our signature sauce." },
+//     { id: "haggi", picture: Gamburger, name: "Big Chizburger", price: 48000, deliveryTime: "25-35 min", rating: 4.9, description: "Grilled chicken breast with Swiss cheese, avocado, and garlic aioli." },
+//   ],
+//   lavash: [
+//     { id: "lavash", picture: Lavash, name: "Lavash mini", price: 30000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
+//     { id: "lavashchiz", picture: Lavash, name: "Lavash mini pishloqli", price: 33000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
+//     { id: "lavashnorm", picture: Lavash, name: "Lavash Obichniy", price: 34000, deliveryTime: "15-25 min", rating: 4.3, description: "Traditional Lavash with choice of beef or chicken, fresh veggies, and tangy sauce." },
+//   ],
+// };
+const url = 'https://navza-back.vercel.app/products';
+export const products = (source) => {
+  const [allData, setAllData] = useState([]);
+  useEffect(() => {
+    async function getData() {
+      const response = await fetch(url);
+      const data = await response.json();
+      setAllData(data);
+    }
+    getData();
+  }, [url]);
+
+  return allData.filter(item => item.source === source);
+}
