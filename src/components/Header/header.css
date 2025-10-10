@@ -17,13 +17,16 @@ img {
     font-family: "Open sans";
     
 }
+.headerLocation {
+    text-align: center;
+}
 .headerLocation p{
     display: flex;
     align-items: center;
-    font-size: 24px;
-    justify-content: center;
+    font-size: 18px;
+    justify-content: end;
     color: #5e5e5e;
-    text-align: center;
+    /* text-align: center; */
     font-weight: 500;
 }
 .headerNotification {
