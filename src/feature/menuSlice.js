@@ -42,6 +42,8 @@ export const selectFilteredMenu = (state) => {
   const { items, searchQuery } = state.menu;
   if (!searchQuery) return items;
   return items.filter((item) =>
-    item.name.toLowerCase().includes(searchQuery.toLowerCase())
+    item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    item.description?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    item.category?.toLowerCase().includes(searchQuery.toLowerCase())
   );
 };
