@@ -1,42 +1,39 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { IoSearch } from "react-icons/io5";
 import { useDispatch, useSelector } from 'react-redux';
-import { setSearchQuery } from '../../feature/menuSlice'; // menuSlice.js ning yo'lini to'g'rilang
+import { setSearchQuery, clearSearch } from '../../feature/menuSlice';
 import "./search.css";
 
 function Search() {
-    // Redux dan dispatch funksiyasini olamiz (action yuborish uchun)
     const dispatch = useDispatch();
-    
-    // Redux store dan searchQuery ni olamiz
     const searchQuery = useSelector((state) => state.menu.searchQuery);
-    
-    // Local state (ixtiyoriy, lekin yaxshiroq user experience uchun)
     const [localQuery, setLocalQuery] = useState(searchQuery);
 
-    // Input o'zgarganida ishlaydigan funksiya
+    // Redux dagi searchQuery o'zgarganda local state ham yangilanadi
+    useEffect(() => {
+        setLocalQuery(searchQuery);
+    }, [searchQuery]);
+
     const handleInputChange = (e) => {
         const value = e.target.value;
-        setLocalQuery(value); // Local state yangilanadi
-        dispatch(setSearchQuery(value)); // Redux store ham yangilanadi
+        setLocalQuery(value);
+        // Har harf yozilganda darhol qidirish (real-time search)
+        dispatch(setSearchQuery(value));
     };
 
-    // Qidiruv tugmasi bosilganda (ixtiyoriy)
     const handleSearch = () => {
         dispatch(setSearchQuery(localQuery));
     };
 
-    // Enter tugmasi bosilganda qidirish
     const handleKeyPress = (e) => {
         if (e.key === 'Enter') {
             handleSearch();
         }
     };
 
-    // Tozalash funksiyasi
     const handleClear = () => {
         setLocalQuery('');
-        dispatch(setSearchQuery(''));
+        dispatch(clearSearch());
     };
 
     return (
@@ -47,11 +44,10 @@ function Search() {
                     value={localQuery}
                     onChange={handleInputChange}
                     onKeyPress={handleKeyPress}
-                    placeholder="Qidirish"
+                    placeholder="Ovqat, kategoriya yoki tavsifni qidiring..."
                     className="flex-1 px-4 py-2 text-gray-700 outline-none"
                 />
                 
-                {/* Agar nimadir yozilgan bo'lsa, X tugmasi ko'rsatiladi */}
                 {localQuery && (
                     <button 
                         onClick={handleClear}

@@ -26,7 +26,7 @@ function Categories() {
       />
 
       <ProductSlider
-        products={products(activeCategoryItems)}
+        products={products[activeCategoryItems]}
       />
     </div>
   );
